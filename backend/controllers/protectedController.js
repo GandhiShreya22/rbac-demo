@@ -1,11 +1,11 @@
-export const adminAccess = (req, res) => {
-  res.json({ message: "Welcome Admin! You have full access." });
+export const adminOnly = (_req, res) => {
+  res.json({ message: "Hello Admin, full access granted." });
 };
 
-export const managerAccess = (req, res) => {
-  res.json({ message: "Welcome Manager! You have partial access." });
+export const managerOnly = (_req, res) => {
+  res.json({ message: "Hello Manager/Admin, limited access granted." });
 };
 
-export const profileAccess = (req, res) => {
+export const profile = (req, res) => {
   res.json({ message: `Hello ${req.user.role}, this is your profile.` });
 };

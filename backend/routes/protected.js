@@ -1,12 +1,12 @@
-import express from "express";
-import { adminAccess, managerAccess, profileAccess } from "../controllers/protectedController.js";
+import { Router } from "express";
 import { authMiddleware } from "../middleware/authMiddleware.js";
 import { roleMiddleware } from "../middleware/roleMiddleware.js";
+import { adminOnly, managerOnly, profile } from "../controllers/protectedController.js";
 
-const router = express.Router();
+const router = Router();
 
-router.get("/admin", authMiddleware, roleMiddleware(["admin"]), adminAccess);
-router.get("/manager", authMiddleware, roleMiddleware(["admin", "manager"]), managerAccess);
-router.get("/profile", authMiddleware, profileAccess);
+router.get("/admin", authMiddleware, roleMiddleware(["admin"]), adminOnly);
+router.get("/manager", authMiddleware, roleMiddleware(["admin", "manager"]), managerOnly);
+router.get("/profile", authMiddleware, profile);
 
 export default router;
